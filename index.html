@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111724">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>精工湖 · 瓶中雪境</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/palette.js"></script>
+<script defer src="assets/surfaces.js"></script>
+<script defer src="assets/drift-paths.js"></script>
+<script defer src="assets/drift.js"></script>
+<script defer src="assets/still.js"></script>
+<script defer src="renderer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true"><defs>
+<path id="arm" d="M0 0V-15M-3.4 -12L0 -9L3.4 -12M-3.4 -6L0 -4L3.4 -6"/>
+<symbol id="flake" viewBox="-18 -18 36 36"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></symbol>
+</defs></svg>
+<canvas id="lake" tabindex="0" aria-label="精工湖三维微缩景观。拖动旋转，滚轮缩放，右键拖动平移，双击复位。"></canvas>
+<main id="hud" hidden>
+<header>
+ <div class="identity"><svg><use href="#flake"/></svg><h1>精工湖</h1><span>瓶中雪境</span></div>
+ <nav class="tools" aria-label="播放与显示">
+ <button id="snow" title="暂停飘雪（空格）" aria-label="暂停飘雪"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5V19M16 5V19" stroke-width="3"/><path class="play" d="M7 4L19 12L7 20Z" fill="currentColor"/></svg><span>暂停飘雪</span></button>
+ <button id="orbit" aria-pressed="false" aria-label="自动环绕" title="自动环绕（A）"><svg viewBox="0 0 24 24"><path d="M6 16C3 15 1 13.7 1 12C1 9.5 6 7.5 12 7.5S23 9.5 23 12C23 14.6 18 16.6 11 16.6M14 13.5L10.5 16.6L14 19.5"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>自动环绕</span></button>
+ <button id="fs" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24"><path class="enter" d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/><path class="exit" d="M10 4V10H4M14 4V10H20M14 20V14H20M4 14H10V20"/></svg></button>
+ </nav>
+</header>
+<footer>
+ <div class="tip"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6V10"/></svg><span>拖动旋转<i>·</i>滚轮缩放<i>·</i>右键平移</span></div>
+ <nav class="views group" aria-label="观赏视角">
+ <button data-id="0" aria-pressed="true">正面</button><button data-id="1">斜俯</button><button data-id="2">背面</button><button data-id="3">俯视</button><button data-id="4">瓶口</button><button data-id="5">湖亭</button>
+ </nav>
+ <div class="zoom group">
+ <button title="缩小（−）" aria-label="缩小" id="out"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+ <button title="放大（+）" aria-label="放大" id="in"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+ <button title="复位（双击或 R）" aria-label="复位" id="reset"><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17M4 4V10H10"/></svg></button>
+ </div>
+</footer>
+</main>
+<section id="loading" role="status"><svg><use href="#flake"/></svg><h2>精工湖</h2><div class="line"><div id="bar"></div></div><p id="msg">正在载入瓶中雪境</p><noscript>请开启浏览器 JavaScript</noscript></section>
+</body></html>
