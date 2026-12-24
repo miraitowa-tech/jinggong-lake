@@ -52,7 +52,7 @@ function render(){
   const b=document.createElement('button');b.className='opt';
   b.innerHTML='<span class="letter">'+'ABCD'[i]+'</span><span></span>';
   b.lastChild.textContent=o.text;
-  b.onclick=()=>choose(i,b);
+  b.onclick=e=>{e.stopPropagation();choose(i,b)};
   box.appendChild(b);
  });
  stats();window.scrollTo({top:0});
@@ -73,6 +73,5 @@ function choose(i,btn){
 }
 function goNext(){if(!locked)return;pos++;render()}
 $('next').onclick=e=>{e.stopPropagation();goNext()};
-$('card').addEventListener('click',()=>{if(locked&&$('next').style.display==='block')goNext()});
 newRound();render();
 </script></body></html>
