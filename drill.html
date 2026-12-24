@@ -27,13 +27,7 @@ mark.key-mark{background:#ffe600;color:inherit;padding:0 2px;border-radius:2px}
 .hidden{display:none}
 @media(max-width:420px){.title{font-size:20px}.opt{font-size:16px;padding:14px}.stat b{font-size:17px}}
 </style></head><body><main class="wrap">
-<div class="top"><div class="bear">🐻</div><div><div class="title">听力选项分组刷</div><div class="sub">像题库一样一组一组刷 · 共24组78题</div></div></div>
-<div class="stats">
-<div class="stat"><b id="groupsDone">0/24</b><span>完成组数</span></div>
-<div class="stat"><b id="total">0</b><span>已刷题数</span></div>
-<div class="stat"><b id="acc">—</b><span>正确率</span></div>
-<div class="stat"><b id="streak">0</b><span>连对</span></div>
-</div>
+<div class="top"><div class="bear">🐻</div><div><div class="title">听力选项分组刷</div><div class="sub">像题库一样一组一组刷 · 共24组78题 · 组内循环</div></div></div>
 <div id="listView"></div>
 <div id="quizView" class="hidden">
 <button class="backbtn" id="back">← 回分组列表</button>
@@ -54,8 +48,7 @@ QUESTIONS.forEach((q,i)=>{const name=q.from.replace(/ Q\d+$/,'');if(!gmap[name])
 let cur=null,locked=false,shown=[],marking=false,streak=0,autoTimer=null,finished=false;
 const $=id=>document.getElementById(id);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function totals(){let t=0,r=0,d=0;GROUPS.forEach(g=>{t+=Object.keys(g.answered).length;r+=g.right;if(g.done)d++});return{t,r,d}}
-function stats(){const x=totals();$('groupsDone').textContent=x.d+'/24';$('total').textContent=x.t;$('acc').textContent=x.t?Math.round(x.r/x.t*100)+'%':'—';$('streak').textContent=streak;if(cur)$('bar').style.width=(cur.cursor/cur.qs.length*100)+'%'}
+function stats(){if(cur)$('bar').style.width=((cur.cursor+1)/cur.qs.length*100)+'%'}
 function renderList(){
  $('quizView').classList.add('hidden');$('listView').classList.remove('hidden');cur=null;stats();
  const box=$('listView');box.innerHTML='';
@@ -63,8 +56,7 @@ function renderList(){
   const h=document.createElement('div');h.className='sec';h.textContent=title;box.appendChild(h);
   gs.forEach(g=>{
    const b=document.createElement('button');b.className='group';
-   const doneN=Object.keys(g.answered).length;
-   const state=g.done?'✅ 已完成':(doneN?'刷了 '+doneN+'/'+g.qs.length:'开始 →');
+   const state='开始 →';
    b.innerHTML='<span><span class="gname"></span><div class="gmeta">'+g.qs.length+' questions</div></span><span class="gstate'+(g.done?' done':'')+'">'+state+'</span>';
    b.querySelector('.gname').textContent=g.name;
    b.onclick=()=>openGroup(g);
@@ -73,7 +65,7 @@ function renderList(){
  });
  window.scrollTo({top:0});
 }
-function openGroup(g){cur=g;finished=false;if(g.done&&g.cursor>=g.qs.length)g.cursor=0;$('listView').classList.add('hidden');$('quizView').classList.remove('hidden');render()}
+function openGroup(g){cur=g;finished=false;g.cursor=0;g.answered={};g.shown={};g.right=0;g.done=false;streak=0;$('listView').classList.add('hidden');$('quizView').classList.remove('hidden');render()}
 function render(){
  clearTimeout(autoTimer);locked=false;finished=false;
  const qi=cur.qs[cur.cursor],current=QUESTIONS[qi];
@@ -83,7 +75,7 @@ function render(){
  $('qno').textContent='第 '+(cur.cursor+1)+' / '+cur.qs.length+' 题';
  $('feedback').textContent=marking?'背题模式 · 答案已标黄 · 不计分':'';$('feedback').style.color='#7a5c00';
  $('prev').disabled=cur.cursor===0;
- $('next').textContent=cur.cursor===cur.qs.length-1?'完成本组 ✓':'下一题 →';
+ $('next').textContent=cur.cursor===cur.qs.length-1?'回到第一题 ↻':'下一题 →';
  $('next').disabled=!(marking||cur.answered[cur.cursor]);
  $('nav').style.display='flex';
  const box=$('opts');box.innerHTML='';
@@ -105,19 +97,19 @@ function choose(i,btn){
  const buttons=[...document.querySelectorAll('.opt')];
  buttons.forEach((b,j)=>{b.disabled=true;if(shown[j].correct)b.classList.add('correct')});
  if(shown[i].correct){
-  if(!already){cur.right++;streak++}$('feedback').textContent='✅ 对了'+(already?'（这题已计过分）':'');$('feedback').style.color='#2e7d4f';$('next').disabled=false;stats();
+  if(!already){cur.right++;streak++}$('feedback').textContent='✅ 对了';$('feedback').style.color='#2e7d4f';$('next').disabled=false;stats();
   autoTimer=setTimeout(goNext,650);
  }else{
   if(!already)streak=0;btn.classList.add('wrong');
   const ci=shown.findIndex(o=>o.correct);
-  $('feedback').textContent='❌ 正确答案是 '+'ABCD'[ci]+'. '+shown[ci].text+(already?'（这题已计过分）':'');
+  $('feedback').textContent='❌ 正确答案是 '+'ABCD'[ci]+'. '+shown[ci].text;
   $('feedback').style.color='#b5443c';$('next').disabled=false;stats();
  }
 }
 function goNext(){
  if(finished)return;
  if(!marking&&!cur.answered[cur.cursor])return;
- if(cur.cursor>=cur.qs.length-1){finishGroup();return}
+ if(cur.cursor>=cur.qs.length-1){cur.cursor=0;cur.answered={};cur.shown={};render();return}
  cur.cursor++;render();
 }
 function goPrev(){if(cur.cursor===0)return;clearTimeout(autoTimer);cur.cursor--;render()}
