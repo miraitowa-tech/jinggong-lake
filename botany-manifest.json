@@ -1,0 +1,20 @@
+{
+  "name": "植物学题库",
+  "short_name": "植物学题库",
+  "description": "重点冲刺73题 + 全册覆盖188题",
+  "lang": "zh-CN",
+  "start_url": "botany.html?v=1",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8fb",
+  "theme_color": "#547fb4",
+  "icons": [
+    {
+      "src": "botany-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
