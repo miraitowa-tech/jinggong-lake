@@ -1,0 +1,1 @@
+{"name": "植物学互动题库", "short_name": "植物学题库", "start_url": "english.html", "scope": "./", "display": "standalone", "background_color": "#fffaf0", "theme_color": "#b98a4a", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
