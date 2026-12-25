@@ -1,0 +1,426 @@
+/* 小游戏乐园 v102：舞台左下手柄按钮 + 底部抽屉面板 */
+.pg-pad{position:absolute;left:14px;bottom:64px;width:92px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:4;color:#7a4a21;font-size:12px;font-weight:700;-webkit-tap-highlight-color:transparent;outline:none;padding:0}
+.pg-pad-dish{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0 52%,#ffe9cf 53% 68%,#f7c98b 69% 100%);box-shadow:0 6px 16px rgba(150,100,40,.3),inset 0 -4px 8px rgba(200,140,60,.35);display:flex;align-items:center;justify-content:center;font-size:46px;transition:transform .2s}
+.pg-pad:hover .pg-pad-dish,.pg-pad:active .pg-pad-dish{transform:scale(1.08) rotate(4deg)}
+html.dark .pg-pad{color:#ead7b8}
+.pg-backdrop{position:fixed;inset:0;background:rgba(60,45,30,.4);z-index:94;opacity:0;pointer-events:none;transition:opacity .25s}
+.pg-backdrop.open{opacity:1;pointer-events:auto}
+#petGames{position:fixed;left:0;right:0;bottom:0;z-index:95;max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fffaf0;border-top:1px solid #f0ddc0;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));color:#6c5437;transform:translateY(105%);transition:transform .3s ease;box-shadow:0 -12px 34px rgba(90,60,20,.25)}
+#petGames.open{transform:translateY(0)}
+html.dark #petGames{filter:invert(1) hue-rotate(180deg);background:#241b12;border-top-color:#4a3a26;color:#ead7b8}
+.pg-handle{width:44px;height:5px;border-radius:99px;background:#e3cda8;margin:2px auto 8px}
+html.dark .pg-handle{background:#4a3a26}
+.pg-head{display:flex;align-items:center;justify-content:space-between}
+.pg-title{font-weight:900;font-size:18px}
+.pg-close{width:38px;height:38px;border-radius:50%;border:1px solid #f0ddc0;background:#fff;color:#6c5437;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;flex:0 0 auto}
+html.dark .pg-close{background:#2a2118;border-color:#4a3a26;color:#ead7b8}
+.pg-sub{font-size:12.5px;opacity:.75;margin:2px 0 12px}
+.pg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg-grid button{border:1px solid #f0ddc0;background:#fffaf0;border-radius:14px;padding:9px 2px 7px;cursor:pointer;color:#6c5437;-webkit-tap-highlight-color:transparent;outline:none}
+html.dark .pg-grid button{background:#2a2118;border-color:#4a3a26;color:#ead7b8}
+.pg-grid button.on{background:#b98a4a;border-color:#b98a4a;color:#fff}
+.pg-grid .pg-ico{display:block;font-size:24px;line-height:1.25}
+.pg-grid .pg-name{display:block;font-size:11.5px;margin-top:2px;white-space:nowrap}
+.pg-panel{margin-top:12px}
+.pg-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:8px;gap:8px}
+.pg-start{padding:8px 18px;border-radius:999px;border:0;background:#b98a4a;color:#fff;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;font-size:14px}
+.pg-start:disabled{opacity:.55}
+.pg-stage{position:relative;height:262px;border-radius:14px;overflow:hidden;background:linear-gradient(#dff2ff,#fff6e8);touch-action:none;user-select:none;-webkit-user-select:none}
+html.dark .pg-stage{background:linear-gradient(#2b3550,#4a3826)}
+.pg-msg{text-align:center;min-height:24px;font-size:14.5px;margin-top:8px}
+.pg-plate{position:absolute;bottom:12px;width:128px;height:64px;margin-left:-64px;text-align:center;font-size:60px;line-height:64px}
+.pg-food{position:absolute;font-size:54px;margin-left:-27px;pointer-events:none}
+.pg-ninja{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.pg-bubble{position:absolute;width:54px;height:54px;margin-left:-27px;border-radius:50%;border:2px solid rgba(90,160,220,.7);background:rgba(170,220,255,.35);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pg-holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:262px;padding:14px;border-radius:14px;background:linear-gradient(#dff2ff,#fff6e8);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+html.dark .pg-holes{background:linear-gradient(#2b3550,#4a3826)}
+.pg-hole{border-radius:50%;background:rgba(120,80,40,.35);display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pg-cup{position:absolute;top:104px;width:92px;height:110px;margin-left:-46px;text-align:center;font-size:76px;line-height:110px;transition:left .45s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pg-fishbar{position:relative;height:34px;margin:86px 18px 0;border-radius:999px;background:linear-gradient(90deg,#e66 0 35%,#fd6 35% 45%,#6c6 45% 60%,#fd6 60% 70%,#e66 70%)}
+.pg-needle{position:absolute;top:-8px;width:6px;height:50px;background:#333;border-radius:3px}
+.pg-big{font-size:72px;text-align:center;margin-top:30px}
+.pg-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:16px}
+.pg-card{height:92px;border-radius:14px;background:#fffaf0;border:1px solid #f0ddc0;display:flex;align-items:center;justify-content:center;font-size:42px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+html.dark .pg-card{background:#2a2118;border-color:#4a3a26}
+.pg-card.done{opacity:.45}
+.pg-fortune{margin:24px 20px;padding:24px;border-radius:16px;background:linear-gradient(#fff3d6,#ffe3ec);color:#6b4423;text-align:center;font-size:18px;line-height:1.7;min-height:140px}
+html.dark .pg-fortune{background:linear-gradient(#5a4632,#5a3644);color:#ffe9c9}
+@media(max-width:380px){.pg-grid .pg-name{font-size:10.5px}.pg-stage,.pg-holes{height:248px}}
+html.dark .pg-backdrop{filter:invert(1) hue-rotate(180deg)}
+
+/* v104：选择框只含八个游戏；点游戏进全屏页 */
+#petGames{max-height:92dvh}
+.pg-grid{gap:12px}
+.pg-grid button{padding:20px 4px 16px;border-radius:18px}
+.pg-grid .pg-ico{font-size:40px}
+.pg-grid .pg-name{font-size:14px;margin-top:6px;font-weight:700}
+.pg-full{position:fixed;inset:0;z-index:96;background:#fffaf0;color:#6c5437;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s ease;visibility:hidden}
+.pg-full.open{transform:translateY(0);visibility:visible}
+html.dark .pg-full{filter:invert(1) hue-rotate(180deg);background:#241b12;color:#ead7b8}
+.pg-full-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pg-back{border:1px solid #f0ddc0;background:#fff;color:#6c5437;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+html.dark .pg-back{background:#2a2118;border-color:#4a3a26;color:#ead7b8}
+.pg-full-title{font-weight:900;font-size:19px;text-align:center;flex:1}
+.pg-panels{flex:1;min-height:0;display:flex}
+.pg-panel{margin-top:0;flex:1;min-height:0;display:none;flex-direction:column;width:100%}
+.pg-panel.on{display:flex}
+.pg-bar{font-size:16px;margin-bottom:10px}
+.pg-start{padding:10px 24px;font-size:16px}
+.pg-stage{flex:1;min-height:0;height:auto;border-radius:18px}
+.pg-holes{flex:1;min-height:0;height:auto;grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;padding:18px;border-radius:18px}
+.pg-hole{width:min(100%,23dvh);aspect-ratio:1/1;font-size:64px}
+.pg-cup{top:36%;width:110px;height:130px;margin-left:-55px;font-size:92px;line-height:130px}
+.pg-big{font-size:92px;margin-top:12dvh}
+.pg-fishbar{margin:9dvh 18px 0;height:40px}
+.pg-cards{height:100%;grid-template-rows:1fr 1fr;align-content:center;padding:22px}
+.pg-card{height:auto;aspect-ratio:3/4;font-size:56px}
+.pg-fortune{margin:14dvh 20px 0;padding:34px 24px;font-size:21px;min-height:220px}
+.pg-msg{font-size:16px;margin-top:12px}
+@media(max-width:380px){.pg-grid .pg-name{font-size:13px}.pg-stage,.pg-holes{height:auto}.pg-hole{font-size:54px}}
+
+/* v104 对齐：手柄与投喂盘子同尺寸同基线（容器92px宽、bottom:64px、距边14px、总高118px=84底座区+2间隙+32标签区） */
+.pg-pad,.ph-plate{width:92px;bottom:64px;height:118px;justify-content:flex-start}
+.pg-pad{left:14px}
+.ph-plate{right:14px}
+.pg-pad-dish{width:72px;height:72px;margin:6px 0;font-size:40px;flex:0 0 auto}
+.ph-plate-dish{flex:0 0 auto}
+.pg-pad small,.ph-plate small{display:block;font-size:12px;line-height:16px;height:32px;text-align:center}
+
+/* v111 戳熊大作战：真实出洞（土坑裁切升降）+ 小锤子 */
+.pg-holes{position:relative;background:linear-gradient(#cdeffd 0,#e6f7d9 55%,#cdeebd 100%);overflow:hidden;cursor:none;touch-action:none}
+html.dark .pg-holes{background:linear-gradient(#24344d 0,#2e4030 55%,#24382a 100%)}
+.pg-hole{position:relative;width:min(100%,24dvh);aspect-ratio:1/1;background:none;border-radius:0;cursor:none;overflow:visible}
+.pg-pit{position:absolute;left:6%;right:6%;bottom:9%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#3d2716 0 52%,#5d3d20 72%,#7a5230 100%);box-shadow:inset 0 8px 14px rgba(0,0,0,.55)}
+.pg-mole-wrap{position:absolute;left:0;right:0;bottom:16%;height:84%;overflow:hidden;pointer-events:none}
+.pg-mole{position:absolute;left:50%;bottom:0;transform:translate(-50%,108%);transition:transform .34s cubic-bezier(.2,1.55,.4,1);line-height:1;text-align:center;will-change:transform}
+.pg-mole.up{transform:translate(-50%,6%)}
+.pg-mole.bonked{transform:translate(-50%,16%) scaleY(.68);transition:transform .12s ease-out}
+.pg-mole-face{display:block;font-size:76px;filter:drop-shadow(0 3px 3px rgba(90,55,20,.35))}
+.pg-mole-zzz{display:none;position:absolute;top:-14px;right:-30px;font-size:28px;animation:pg-zzz 1.1s ease-in-out infinite}
+.pg-mole.sleeping .pg-mole-zzz{display:block}
+.pg-mole.sleeping .pg-mole-face{filter:grayscale(.25) drop-shadow(0 3px 3px rgba(90,55,20,.35))}
+@keyframes pg-zzz{0%,100%{transform:translateY(0) scale(1);opacity:.75}50%{transform:translateY(-7px) scale(1.18);opacity:1}}
+.pg-mound{position:absolute;left:2%;right:2%;bottom:2%;height:27%;border-radius:50%;background:radial-gradient(ellipse at 50% 18%,#a9743f 0 34%,#8a5a33 62%,#6e4525 100%);box-shadow:0 5px 9px rgba(80,50,20,.35),inset 0 5px 7px rgba(255,220,170,.45);pointer-events:none;z-index:2}
+.pg-mound::before,.pg-mound::after{content:'';position:absolute;border-radius:50%;background:rgba(60,38,18,.35)}
+.pg-mound::before{width:11%;height:20%;left:20%;top:34%}
+.pg-mound::after{width:8%;height:16%;right:23%;top:48%}
+.pg-hammer{position:absolute;z-index:6;font-size:52px;line-height:1;pointer-events:none;opacity:0;transform:translate(-28%,-88%) rotate(18deg);transform-origin:22% 88%;filter:drop-shadow(0 4px 5px rgba(60,35,10,.4))}
+.pg-hammer.idle{opacity:.92}
+.pg-hammer.swing{opacity:1;animation:pg-hammer-swing .34s ease-out}
+@keyframes pg-hammer-swing{0%{transform:translate(-28%,-88%) rotate(-46deg)}38%{transform:translate(-28%,-78%) rotate(24deg)}62%{transform:translate(-28%,-84%) rotate(6deg)}100%{transform:translate(-28%,-88%) rotate(18deg)}}
+.pg-dirt{position:absolute;z-index:5;font-size:17px;font-weight:900;pointer-events:none;transform:translate(-50%,-50%)}
+@media(max-width:380px){.pg-mole-face{font-size:62px}.pg-hammer{font-size:44px}}
+
+/* v112 给熊洗澡：挖土引水 canvas */
+.pg-bath{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+
+/* v113 戳熊用模型熊图 + 钓鱼图鉴 */
+.pg-mole-face{display:block;width:96px;height:auto;margin:0 auto;filter:drop-shadow(0 3px 3px rgba(90,55,20,.35));pointer-events:none}
+.pg-mole.sleeping .pg-mole-face{filter:drop-shadow(0 3px 3px rgba(90,55,20,.35))}
+@media(max-width:380px){.pg-mole-face{width:80px}}
+.pg-dex-btn{background:#7a9e6e;margin-left:6px}
+.pg-dex{position:absolute;inset:0;z-index:8;background:rgba(255,250,240,.97);padding:14px;overflow-y:auto;display:none;color:#6c5437}
+.pg-dex.open{display:block}
+.pg-dex-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin-bottom:12px}
+.pg-dex-close{width:36px;height:36px;border-radius:50%;border:1px solid #f0ddc0;background:#fff;color:#6c5437;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.pg-dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pg-dex-cell{border:1px solid #f0ddc0;background:#fff;border-radius:14px;padding:10px 4px 8px;cursor:pointer;color:#6c5437;-webkit-tap-highlight-color:transparent;outline:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pg-dex-cell.rare{border-color:#f2c94c;background:#fffaf0}
+.pg-dex-cell.legend{border-color:#e88bb0;background:linear-gradient(#fff5fa,#fff3d6)}
+.pg-dex-cell:not(.got){opacity:.75}
+.pg-dex-ico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.pg-dex-name{font-weight:800;font-size:14px}
+.pg-dex-sub{font-size:11.5px;opacity:.75}
+.pg-dex-detail{margin-top:14px;text-align:center;font-size:14.5px;min-height:44px;line-height:1.5}
+
+/* v114 戳熊眩晕眼：螺旋眼覆盖模型熊图眼睛位置（29%/72%, 33%） */
+.pg-mole{width:96px}
+.pg-dizzy-eye{position:absolute;top:33%;transform:translate(-50%,-50%);font-size:26px;line-height:1;opacity:0;pointer-events:none;z-index:3}
+.pg-mole.bonked .pg-dizzy-eye{opacity:1;animation:pg-dizzy-spin .5s linear infinite}
+@keyframes pg-dizzy-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:380px){.pg-mole{width:80px}.pg-dizzy-eye{font-size:22px}}
+
+/* v115 3D黏土图标 */
+.pg-ico3d{display:inline-block;background-repeat:no-repeat;vertical-align:middle}
+.pg-ico-main{width:58px;height:58px}
+.pg-ico-food{width:58px;height:58px}
+.pg-ico-plate{width:104px;height:104px}
+.pg-plate{bottom:-18px}
+.pg-ico-cup{width:96px;height:96px}
+.pg-ico-hammer{width:64px;height:64px}
+.pg-hammer{font-size:0}
+.pg-ico-card{width:72px;height:72px}
+.pg-ico-fortune{width:96px;height:96px}
+.pg-ico-dex{width:46px;height:46px}
+html.dark .pg-ico3d{filter:none}
+
+/* v118 实测修复：盘子完整显示 / GLB模型熊 / 统一开始门 / 图鉴品质 */
+.pg-plate{bottom:16px;width:132px;height:88px;margin-left:-66px;line-height:88px}
+.pg-ico-plate{width:88px;height:88px}
+.pg-bar>.pg-start:not(.pg-dex-btn){display:none}
+.pg-restart{width:38px;height:38px;border-radius:50%;border:1px solid #f0ddc0;background:#fff;color:#6c5437;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;flex:0 0 auto}
+html.dark .pg-restart{background:#2a2118;border-color:#4a3a26}
+.pg-gate{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(70,50,25,.28);backdrop-filter:blur(2px)}
+.pg-gate.show{display:flex}
+.pg-gate-btn{border:0;border-radius:999px;background:linear-gradient(#e8a33d,#d9822b);color:#fff;font-size:26px;font-weight:900;padding:18px 54px;cursor:pointer;box-shadow:0 10px 26px rgba(160,90,20,.45),inset 0 2px 3px rgba(255,255,255,.55);-webkit-tap-highlight-color:transparent;outline:none;animation:pg-gate-pulse 1.4s ease-in-out infinite}
+.pg-gate-btn:active{transform:scale(.96)}
+@keyframes pg-gate-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.pg-gate-sub{color:#fff;font-weight:800;font-size:16px;text-shadow:0 2px 6px rgba(60,35,10,.6)}
+.pg-bear3d{position:relative;display:block;pointer-events:none;background:transparent}
+.pg-bear-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pg-bear-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1}
+html.dark .pg-bear3d,html.dark .pg-ico3d{filter:invert(1) hue-rotate(180deg)}
+/* 戳熊视频熊实例池 */
+.pg-hole{z-index:2}
+.pg-bearpool{position:absolute;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden}
+.pg-bearpool.show{visibility:visible}
+.pg-bearpool .pg-bear3d-whack{position:absolute;left:0;bottom:0;width:100%;height:100%;transform:translateY(104%);transition:transform .34s cubic-bezier(.2,1.55,.4,1);will-change:transform}
+.pg-bearpool.up .pg-bear3d-whack{transform:translateY(10%)}
+.pg-bearpool.bonked .pg-bear3d-whack{transform:translateY(18%) scaleY(.68);transition:transform .12s ease-out}
+.pg-bearpool .pg-dizzy-eye{top:30%;z-index:3}
+.pg-bearpool.bonked .pg-dizzy-eye{opacity:1;animation:pg-dizzy-spin .5s linear infinite}
+.pg-bearpool .pg-mole-zzz{top:2%;right:4%}
+.pg-bearpool.sleeping .pg-mole-zzz{display:block}
+.pg-hammer{opacity:0}
+.pg-hammer.idle{opacity:.95}
+/* 洗澡视频熊 + 浴缸前壁 */
+.pg-bath-bear{position:absolute;bottom:-5%;width:32%;height:30%;z-index:2;pointer-events:none;transition:transform .35s ease}/* 落回浴缸里坐好，腿在前壁后 */
+.pg-bath-bear.heart{z-index:4;transform:translateY(-7%)}/* 爱心时只微抬，不悬空，爱心完整显示 */
+.pg-bath-bear .pg-bear3d-bath{width:100%;height:100%}
+.pg-tub-front{position:absolute;bottom:0;width:38%;height:11.5%;z-index:3;pointer-events:none;border-radius:14px 14px 26px 26px;background:linear-gradient(#ffffff,#dceefb 55%,#b9d9f2);border:3px solid #9fc6e8;box-shadow:0 8px 16px rgba(70,110,150,.35),inset 0 3px 5px #fff;overflow:hidden}
+.pg-tub-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(rgba(110,200,250,.85),rgba(35,120,210,.9));transition:height .5s ease}
+/* 钓鱼左下角视频熊 */
+.pg-fish-bear{position:absolute;left:-3%;bottom:2%;width:44%;height:48%;z-index:2;pointer-events:none}
+.pg-fish-bear .pg-bear3d-fish{width:100%;height:100%}
+.pg-fish-stage canvas{z-index:1}
+.pg-dex{z-index:10}
+.pg-dex-tier{font-weight:900;font-size:15px;margin:14px 0 8px}
+.pg-dex-cell{border-width:2px}
+.pg-dex-cell.fine{background:#f4fbf2}
+.pg-dex-cell.rare{background:#f0f7fd}
+.pg-dex-cell.epic{background:#faf3fd}
+.pg-dex-cell.legend{background:linear-gradient(#fff8e6,#fff3d6)}
+.pg-ico-dex{width:54px;height:54px}
+/* 翻牌性能：合成层翻转、无阴影重排 */
+.pg-card{transform:translateZ(0);backface-visibility:hidden;transition:transform .22s ease;will-change:transform;box-shadow:none}
+.pg-card.flip{transform:rotateY(90deg) translateZ(0)}
+.pg-card.done{transform:translateZ(0)}
+
+/* v119 钓鱼星露谷式竖条遛鱼：收杆按钮/竖槽/结算卡 */
+.pg-fish-reel{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;display:none;border:0;border-radius:999px;background:linear-gradient(#ff9d5c,#f27121);color:#fff;font-size:24px;font-weight:900;padding:16px 46px;cursor:pointer;box-shadow:0 10px 26px rgba(200,90,20,.5),inset 0 2px 3px rgba(255,255,255,.6);-webkit-tap-highlight-color:transparent;outline:none;touch-action:none;animation:pg-gate-pulse 0.7s ease-in-out infinite}
+.pg-fish-reel.show{display:block}
+.pg-fish-reel:active{transform:translateX(-50%) scale(.95)}
+.pg-fish-hold{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:7;display:none;width:min(70%,300px);border:0;border-radius:999px;background:linear-gradient(#7ec46e,#4da34d);color:#fff;font-size:19px;font-weight:900;padding:15px 10px;cursor:pointer;box-shadow:0 8px 22px rgba(60,140,60,.45),inset 0 2px 3px rgba(255,255,255,.55);-webkit-tap-highlight-color:transparent;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.pg-fish-hold.show{display:block}
+.pg-fish-hold:active{transform:translateX(-50%) scale(.96);filter:brightness(1.08)}
+.pg-fight{position:absolute;right:14px;top:9%;height:66%;z-index:6;display:none;gap:7px}
+.pg-fight.show{display:flex}
+.pg-fight-slot{position:relative;width:56px;border-radius:16px;background:linear-gradient(#7cc7ee,#2f7fc4 70%,#1d5f9e);border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(30,90,140,.4),inset 0 0 18px rgba(10,60,110,.45);overflow:hidden}
+.pg-fight-zone{position:absolute;left:4px;right:4px;border-radius:10px;background:rgba(110,220,120,.55);border:2px solid rgba(220,255,225,.9);box-sizing:border-box}
+.pg-fight-zone.on{background:rgba(120,240,130,.85)}
+.pg-fight-fish{position:absolute;left:50%;transform:translate(-50%,-50%);line-height:0;filter:drop-shadow(0 3px 4px rgba(10,50,90,.45))}
+.pg-ico-fight{width:44px;height:44px}
+.pg-fight-prog{position:relative;width:13px;border-radius:999px;background:rgba(255,255,255,.75);border:2px solid rgba(255,255,255,.9);overflow:hidden;box-shadow:0 6px 16px rgba(30,90,140,.35)}
+.pg-fight-prog-fill{position:absolute;left:0;right:0;bottom:0;height:40%;border-radius:999px;transition:height .08s linear}
+.pg-catch-card{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;display:none;width:min(78%,300px);background:rgba(255,252,245,.97);border:3px solid #f0d9ae;border-radius:22px;box-shadow:0 18px 44px rgba(90,60,20,.35);padding:16px 14px 14px;text-align:center;color:#6c5437}
+.pg-catch-card.show{display:block;animation:pg-catch-pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pg-catch-pop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.pg-ico-catch{width:96px;height:96px}
+.pg-catch-name{font-size:24px;font-weight:900;margin-top:2px}
+.pg-catch-tags{display:flex;justify-content:center;gap:8px;margin:8px 0 6px;flex-wrap:wrap}
+.pg-catch-tier{border:2px solid;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;background:#fff}
+.pg-catch-new{border-radius:999px;padding:4px 12px;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(#f2b33d,#e8873a)}
+.pg-catch-size{font-size:18px;font-weight:800}
+.pg-catch-reward{font-size:14px;opacity:.8;margin-top:5px}
+
+/* v120 深色模式 canvas 反反色，画真实颜色（夜钓月亮星星/洗澡泥土） */
+html.dark .pg-bath{filter:invert(1) hue-rotate(180deg)}
+
+/* v121 戳熊真出洞：坑在熊后、土堆在熊前，裁切窗只露上半身，脚腿永不露出 */
+.pg-hole{z-index:auto}
+.pg-pit{z-index:0;bottom:12%;height:34%}
+.pg-bearpool{z-index:2}
+.pg-mound{z-index:3;height:36%;bottom:0}
+.pg-bearpool .pg-bear3d-whack{left:0;bottom:-61%;width:100%;height:161%;transform:translateY(66%);transform-origin:50% 62%}
+.pg-bearpool.up .pg-bear3d-whack{transform:translateY(0)}
+.pg-bearpool.bonked .pg-bear3d-whack{transform:translateY(4%) scaleY(.68)}
+.pg-bearpool .pg-dizzy-eye{top:46%}
+.pg-bearpool .pg-mole-zzz{top:0;right:2%}
+/* v121 翻牌布局：行高不再拉满卡片（旧版 aspect-ratio 按行高反推宽度溢出裁切） */
+.pg-cards{box-sizing:border-box;width:100%;max-width:560px;margin:0 auto;height:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;align-content:center;justify-content:center;gap:10px;padding:18px}
+.pg-card{box-sizing:border-box;width:100%;min-width:0;height:auto;aspect-ratio:3/4;max-height:calc((100dvh - 260px)/2);margin:0 auto;font-size:44px;overflow:hidden}
+.pg-card .pg-ico-card{width:min(72px,78%);height:auto;aspect-ratio:1/1}
+/* v121 全屏游戏防溢出扫查：网格列可收缩、舞台不超宽 */
+.pg-full{overflow:hidden;box-sizing:border-box}
+.pg-panels,.pg-panel,.pg-stage,.pg-holes{box-sizing:border-box;max-width:100%;min-width:0}
+.pg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-grid button{min-width:0}
+.pg-holes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-dex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-dex-cell{min-width:0}
+.pg-cup{max-width:32%}
+.pg-fortune{box-sizing:border-box;max-width:calc(100% - 40px)}
+/* v122 翻牌关卡制：预览牌面/换位高亮/翻牌动画回正 */
+.pg-card.flip{transform:translateZ(0);animation:pgCardFlip .24s ease}
+@keyframes pgCardFlip{0%{transform:rotateY(0)}50%{transform:rotateY(88deg) scale(1.03)}100%{transform:rotateY(0)}}
+.pg-card.peek{background:#fff3d6;border-color:#f2cf8f}
+html.dark .pg-card.peek{background:#3a2c18;border-color:#6b5226}
+.pg-card.swap{outline:3px solid #ffb340;outline-offset:-3px;animation:pgCardSwap .45s ease}
+@keyframes pgCardSwap{0%,100%{transform:translateY(0)}30%{transform:translateY(-8px) rotate(-3deg)}65%{transform:translateY(-8px) rotate(3deg)}}
+.pg-mem-time{color:#d97706;font-weight:700}
+
+/* v123 藏糖葫芦三关卡：杯子落下盖住糖葫芦（弹跳+尘土）/揭晓抬杯 */
+.pg-shell-wrap{position:absolute;inset:0}
+.pg-cup{top:38%;z-index:2;transition:left .45s ease,transform .55s cubic-bezier(.25,1.35,.4,1)}
+.pg-cup .pg-ico3d{width:100%;height:100%}
+.pg-cup.raised{transform:translateY(-195px)}
+.pg-cup.lifted{transform:translateY(-84%)}
+.pg-cup.guessable{cursor:pointer}
+.pg-cup.guessable:hover{filter:drop-shadow(0 6px 8px rgba(150,90,30,.45))}
+.pg-shell-treat{position:absolute;width:62px;height:62px;margin-left:-31px;z-index:1;opacity:0;transition:opacity .18s ease;pointer-events:none}
+.pg-shell-treat .pg-ico3d{width:100%;height:100%}
+.pg-shell-treat.show{opacity:1;animation:pgTreatBob .8s ease-in-out infinite}
+@keyframes pgTreatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pg-shell-dust{position:absolute;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:rgba(196,152,96,.8);z-index:4;pointer-events:none;animation:pgShellDust .65s ease-out forwards}
+@keyframes pgShellDust{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(var(--dx,0),-16px) scale(1.9);opacity:0}}
+html.dark .pg-pad-dish{border:3px solid #7a5c33;box-shadow:0 6px 16px rgba(90,60,30,.45),inset 0 -4px 8px rgba(200,140,60,.35)}
+html.dark #petGames .pg-ico3d,html.dark .pg-full .pg-ico3d,html.dark .pg-full .pg-bear3d{filter:none}
+html.dark .pg-grid button{border-width:2px}
+html.dark .pg-card{border-width:2px}
+
+/* v137 钓鱼右上角按钮对齐 + 图鉴面板防裁切 */
+.pg-full-head .pg-restart,.pg-full-head .pg-close{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
+.pg-full-head .pg-restart svg{display:block}
+.pg-dex{box-sizing:border-box;max-width:100%;padding:14px 16px 20px;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;border-radius:18px}
+.pg-dex-grid{box-sizing:border-box;width:100%}
+.pg-dex-cell{box-sizing:border-box;overflow:hidden}
+.pg-dex-head{padding-right:2px}
+.pg-dex-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.pg-bar .pg-dex-btn{vertical-align:middle}
+
+/* v139 鱼图鉴详情：屏幕正中间弹窗 */
+.pg-dex-modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(60,40,15,.45);padding:20px;box-sizing:border-box}
+.pg-dex-modal.show{display:flex}
+.pg-dex-card{position:relative;width:min(82vw,320px);background:rgba(255,252,245,.98);border:3px solid #f0d9ae;border-radius:22px;box-shadow:0 18px 44px rgba(90,60,20,.35);padding:20px 16px 18px;text-align:center;color:#6c5437;box-sizing:border-box;animation:pg-dex-pop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pg-dex-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pg-dex-card-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid #f0ddc0;background:#fff;color:#6c5437;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent;outline:none}
+.pg-ico-dexbig{width:112px;height:112px}
+.pg-dex-card-q{font-size:72px;line-height:112px;display:inline-block}
+.pg-dex-card-name{font-size:24px;font-weight:900;margin-top:2px}
+.pg-dex-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pg-dex-card-stats>div{background:#fff7e8;border:1px solid #f0ddc0;border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;gap:2px}
+.pg-dex-card-stats b{font-size:18px;font-weight:900}
+.pg-dex-card-stats span{font-size:12px;opacity:.75}
+.pg-dex-card-hint{font-size:15px;margin-top:10px;line-height:1.5}
+
+/* 舞台左右对称：手柄背景圆与投喂盘子同为84px正圆同底边，手柄同心居中，名字区不挤标签 */
+.pg-pad,.ph-plate{width:92px;height:118px;bottom:64px;justify-content:flex-start;align-items:center}
+.pg-pad-dish{width:84px;height:84px;margin:0;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#fff 0 52%,#ffe9cf 53% 68%,#f7c98b 69% 100%);box-shadow:0 6px 16px rgba(150,100,40,.3),inset 0 -4px 8px rgba(200,140,60,.35)}
+.pg-pad-ico{display:block;font-size:44px;line-height:1;transform:translateY(2px)}
+.pg-pad small,.ph-plate small{height:32px;line-height:16px;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;box-sizing:border-box}
+.ph-bottom{width:min(46%,220px)}
+.ph-bottom .ph-bar{min-width:72px}
+.pg-head-btns{display:inline-flex;gap:8px;align-items:center}
+.pg-sfx{width:38px;height:38px;border-radius:50%;border:1px solid #f0ddc0;background:#fff;color:#6c5437;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+html.dark .pg-sfx{background:#2a2118;border-color:#4a3a26;color:#ead7b8}
+.pg-full-sfx{display:inline-flex;flex:0 0 auto}
+html.dark .pg-full .pg-sfx{filter:invert(1) hue-rotate(180deg)}
+
+/* v144 每日抽签摇签筒动画：与摇筒采样 1.3s 对齐，签筒摇晃+签子跳动+一根签飞出 */
+.pg-fortune-shake{position:relative;display:inline-block;width:120px;height:150px;transform-origin:50% 85%;animation:pg-tube-shake 1.3s ease-in-out}
+.pg-fortune-shake .pg-ico-fortune{position:absolute;left:12px;bottom:0}
+.pg-stick{position:absolute;bottom:78px;width:7px;height:62px;border-radius:4px 4px 2px 2px;background:linear-gradient(#ffe6a8,#e8b45a);border:1.5px solid #a8732a;box-shadow:0 1px 3px rgba(90,55,10,.45);transform-origin:50% 100%}
+.pg-stick-a{left:38px;transform:rotate(-9deg);animation:pg-stick-hop .26s ease-in-out 5}
+.pg-stick-b{left:56px;height:70px;animation:pg-stick-hop .26s ease-in-out .07s 5}
+.pg-stick-c{left:74px;transform:rotate(9deg);animation:pg-stick-hop .26s ease-in-out .13s 5}
+.pg-stick-fly{left:56px;height:72px;background:linear-gradient(#fff0c0,#f0b93e);border-color:#8a5a14;opacity:0;animation:pg-stick-fly 1.3s ease-in forwards}
+@keyframes pg-tube-shake{0%,100%{transform:rotate(0)}8%{transform:rotate(-13deg)}20%{transform:rotate(12deg)}32%{transform:rotate(-12deg)}44%{transform:rotate(11deg)}56%{transform:rotate(-9deg)}68%{transform:rotate(7deg)}80%{transform:rotate(-4deg)}92%{transform:rotate(2deg)}}
+@keyframes pg-stick-hop{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes pg-stick-fly{0%,72%{opacity:0;translate:0 0;rotate:0deg}78%{opacity:1}100%{opacity:1;translate:34px -88px;rotate:38deg}}
+html.dark .pg-stick{border-color:#ffd98a;box-shadow:0 0 6px rgba(255,210,110,.65)}
+
+/* 统一结束结算弹窗 */
+.pg-result{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(60,42,18,.45);padding:20px}
+.pg-result-card{background:#fffaf0;color:#6c5437;border:2px solid #e5cf9f;border-radius:22px;padding:24px 26px;width:min(88vw,340px);text-align:center;box-shadow:0 18px 44px rgba(90,60,20,.4);animation:pg-result-pop .28s ease}
+@keyframes pg-result-pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.pg-result-title{font-size:21px;font-weight:900}
+.pg-result-score{font-size:30px;font-weight:900;color:#d9822b;margin:10px 0 14px}
+.pg-result-row{font-size:17px;font-weight:800;margin:6px 0}
+.pg-result-note{font-size:13.5px;opacity:.75;margin:2px 0 6px}
+.pg-result-remain{font-size:13.5px;margin-top:12px;padding-top:10px;border-top:1px dashed #d9c08a;opacity:.85}
+.pg-result-btns{display:flex;gap:12px;margin-top:18px}
+.pg-result-btns button{flex:1;border:0;border-radius:999px;padding:13px 0;font-size:16.5px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.pg-result-again{background:linear-gradient(#e8a33d,#d9822b);color:#fff;box-shadow:0 6px 16px rgba(160,90,20,.4)}
+.pg-result-again:disabled{opacity:.45;box-shadow:none}
+.pg-result-back{background:#f3e5c8;color:#6c5437;border:2px solid #e0c48c!important}
+html.dark .pg-result-card{background:#2a2118;border-color:#4a3a26;color:#ead7b8}
+html.dark .pg-result-back{background:#3a2c18;border-color:#6b5226!important;color:#ead7b8}
+html.dark .pg-result-remain{border-top-color:#6b5226}
+
+.pg-rest-bear{width:150px;height:150px;margin:0 auto;pointer-events:none}
+.pg-rest-bear .pg-bear3d{display:block;width:100%;height:100%;pointer-events:none}
+html.dark .pg-rest-bear .pg-bear3d{filter:none}
+
+/* 轻松熊快跑长条入口（八个小游戏上方）+ 跑酷舞台 */
+.pg-runbar{display:flex;align-items:center;gap:8px;width:100%;border:none;cursor:pointer;text-align:left;border-radius:20px;padding:10px 14px;margin:2px 0 14px;background:linear-gradient(180deg,#bfe6ff 0%,#dff3ff 52%,#9bd67f 53%,#7cc465 100%);box-shadow:0 6px 16px rgba(90,140,60,.25);-webkit-tap-highlight-color:transparent;outline:none;font-family:inherit}
+.pg-runbar-txt{flex:1;min-width:0;color:#5b3a1a}
+.pg-runbar-txt b{display:block;font-size:21px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.pg-runbar-txt small{display:block;font-size:12.5px;font-weight:700;color:#4a6b2f;margin-top:3px;white-space:nowrap}
+.pg-runbar-bear{flex:0 0 auto;width:86px;height:86px;pointer-events:none}
+.pg-runbar-mv{display:block;width:86px;height:86px;pointer-events:none}
+.pg-runbar-go{flex:0 0 auto;background:#ff8c42;color:#fff;font-weight:900;font-size:15px;padding:11px 16px;border-radius:999px;box-shadow:0 4px 10px rgba(255,140,66,.45);white-space:nowrap}
+.pg-runbar:active{transform:scale(.985)}
+.pg-run-stage{background:#aee3f5;touch-action:none}
+html.dark .pg-run-stage{filter:invert(1) hue-rotate(180deg)}
+.pgr-canvas{display:block;position:absolute;inset:0}
+.pgr-hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 14px 0;pointer-events:none;z-index:5;opacity:0;transition:opacity .3s}
+.pgr-hud.pgr-on{opacity:1}
+.pgr-plate{background:rgba(74,48,28,.55);color:#fff7e8;border-radius:14px;padding:7px 14px 8px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 2px 10px rgba(60,35,10,.25)}
+.pgr-dist{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.pgr-unit{font-size:13px;font-weight:600;opacity:.85;margin-left:2px}
+.pgr-sub{font-size:11px;opacity:.8;margin-top:3px;font-variant-numeric:tabular-nums}
+.pgr-dango-plate{display:flex;align-items:center;gap:8px}
+.pgr-dango-num{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.pgr-dango-ico{position:relative;width:16px;height:30px;flex:none}
+.pgr-dango-ico i{position:absolute;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.08)}
+.pgr-dango-ico i:nth-child(1){top:0;background:#ffb7c9}
+.pgr-dango-ico i:nth-child(2){top:9px;background:#fff6ec}
+.pgr-dango-ico i:nth-child(3){top:18px;background:#a8dba8}
+.pgr-dango-ico::after{content:"";position:absolute;left:50%;top:24px;width:3px;height:8px;margin-left:-1.5px;background:#c89b6a;border-radius:2px}
+.pgr-combo{position:absolute;top:86px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:19px;z-index:5;text-shadow:0 2px 0 rgba(160,90,20,.55),0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.pgr-combo.pgr-on{opacity:1}
+.pgr-popups{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.pgr-pop{position:absolute;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(160,90,20,.6);animation:pgr-pop-up .9s ease-out forwards;white-space:nowrap}
+@keyframes pgr-pop-up{0%{transform:translate(-50%,0) scale(.7);opacity:0}18%{transform:translate(-50%,-14px) scale(1.15);opacity:1}100%{transform:translate(-50%,-64px) scale(1);opacity:0}}
+.pgr-touch{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;justify-content:space-between;align-items:flex-end;padding:0 16px 18px;pointer-events:none}
+.pgr-touch.pgr-on{display:flex}
+.pgr-btn-group{display:flex;gap:12px}
+.pgr-tbtn{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(74,48,28,.38);color:#fff;font-size:24px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-tap-highlight-color:transparent;outline:none;font-family:inherit;touch-action:none}
+.pgr-tbtn:active{background:rgba(255,170,60,.65);transform:scale(.94)}
+.pgr-tbtn.pgr-small{font-size:17px}
+.pgr-overlay{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;padding-bottom:34px}
+.pgr-overlay.pgr-hidden{display:none}
+.pgr-title-card{text-align:center;pointer-events:auto;padding:0 10px}
+.pgr-title-card h1{font-size:clamp(38px,11vw,58px);font-weight:900;letter-spacing:.06em;color:#5b3a1e;text-shadow:0 3px 0 #ffe3ae,0 6px 18px rgba(90,50,10,.35);margin:0}
+.pgr-tag{margin-top:6px;font-size:15px;font-weight:700;color:#7a5228;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pgr-big-btn{pointer-events:auto;margin-top:20px;border:none;cursor:pointer;background:linear-gradient(180deg,#ffb84d,#ff8f2e);color:#fff;font-size:23px;font-weight:900;letter-spacing:.12em;padding:16px 58px 16px 70px;border-radius:999px;box-shadow:0 6px 0 #d96f14,0 12px 24px rgba(180,90,10,.4);transition:transform .08s,box-shadow .08s;font-family:inherit;-webkit-tap-highlight-color:transparent;outline:none}
+.pgr-big-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #d96f14,0 6px 14px rgba(180,90,10,.4)}
+.pgr-howto{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.pgr-howto span{background:rgba(255,250,238,.88);color:#6b4520;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(90,50,10,.18)}
+.pgr-over-card{pointer-events:auto;text-align:center;background:rgba(255,250,238,.94);border-radius:26px;padding:26px 34px 30px;margin:0 18px;max-width:400px;width:calc(100% - 36px);box-shadow:0 18px 44px rgba(80,45,10,.35);box-sizing:border-box}
+.pgr-over-card h2{font-size:27px;font-weight:900;color:#5b3a1e;margin:0}
+.pgr-over-line{margin-top:8px;font-size:15px;color:#8a6238;font-weight:600}
+.pgr-over-stats{display:flex;justify-content:center;gap:30px;margin-top:18px}
+.pgr-v{font-size:34px;font-weight:900;color:#e07b1f;font-variant-numeric:tabular-nums;line-height:1}
+.pgr-k{font-size:12px;color:#a07a4e;font-weight:700;margin-top:5px}
+.pgr-new-best{display:none;margin-top:14px;color:#e05260;font-weight:900;font-size:16px}
+.pgr-loading{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(180deg,#8fd4f2,#dff6e9);color:#5b3a1e;font-weight:800;font-size:17px;transition:opacity .4s;text-align:center;padding:0 20px}
+.pgr-loading.pgr-done{opacity:0;pointer-events:none}
+.pgr-load-dango{display:flex;gap:6px}
+.pgr-load-dango i{width:18px;height:18px;border-radius:50%;animation:pgr-bounce .7s infinite alternate ease-in-out}
+.pgr-load-dango i:nth-child(1){background:#ffb7c9}
+.pgr-load-dango i:nth-child(2){background:#fff6ec;animation-delay:.15s}
+.pgr-load-dango i:nth-child(3){background:#a8dba8;animation-delay:.3s}
+@keyframes pgr-bounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.pgr-load-dango i{animation:none}}
+@media(max-width:380px){.pg-runbar-txt b{font-size:18px}.pg-runbar-bear,.pg-runbar-mv{width:72px;height:72px}.pg-runbar-go{padding:9px 12px;font-size:14px}.pgr-tbtn{width:56px;height:56px}.pgr-over-stats{gap:20px}}
